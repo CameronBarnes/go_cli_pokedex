@@ -6,9 +6,24 @@ import (
 	"os"
 )
 
+var commands = map[string]cliCommand{
+	"exit": {
+		name:        "exit",
+		description: "Exit the Pokedex",
+		callback:    commandExit,
+	},
+}
+
 func main() {
+
+	commands["help"] = cliCommand{
+		name:        "help",
+		description: "Displays a help message",
+		callback:    commandHelp,
+	}
+
 	scanner := bufio.NewScanner(os.Stdin)
-	for ;; {
+	for {
 		fmt.Print("Pokedex > ")
 		if !scanner.Scan() {
 			break
@@ -17,6 +32,11 @@ func main() {
 		if len(strs) == 0 {
 			continue
 		}
-		fmt.Printf("Your command was: %s\n", strs[0])
+		cmd, ok := commands[strs[0]]
+		if !ok {
+			fmt.Println("Unknown command")
+			continue
+		}
+		cmd.callback()
 	}
 }
