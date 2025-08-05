@@ -4,6 +4,9 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"time"
+
+	"github.com/cameronbarnes/pokedexcli/internal/pokecache"
 )
 
 var commands = map[string]cliCommand{
@@ -33,6 +36,7 @@ func main() {
 	}
 
 	config := &config{}
+	config.cache = pokecache.NewCache(time.Second * 5)
 
 	scanner := bufio.NewScanner(os.Stdin)
 	for {

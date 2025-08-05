@@ -3,6 +3,7 @@ package pokeapi
 import (
 	"errors"
 	"fmt"
+	"github.com/cameronbarnes/pokedexcli/internal/pokecache"
 )
 
 type Location struct {
@@ -33,9 +34,9 @@ func (l *LocationResponse) GetResults() []Location {
 	return l.Results
 }
 
-func GetLocations(index int) (*LocationResponse, error) {
+func GetLocations(index int, cache *pokecache.Cache) (*LocationResponse, error) {
 	query := fmt.Sprintf("?limit=20&offset=%v", index)
-	val, err := make_api_call[Location, *LocationResponse]("location-area", query)
+	val, err := make_api_call[Location, *LocationResponse]("location-area", query, cache)
 	if val == nil {
 		if err == nil {
 			return nil, errors.New("Response and error are both nil!")

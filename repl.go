@@ -5,10 +5,12 @@ import (
 	"os"
 	"strings"
 	"github.com/cameronbarnes/pokedexcli/internal/pokeapi"
+	"github.com/cameronbarnes/pokedexcli/internal/pokecache"
 )
 
 type config struct {
 	index int
+	cache pokecache.Cache
 }
 
 type cliCommand struct {
@@ -32,7 +34,7 @@ func commandHelp(*config) error {
 }
 
 func commandMap(config *config) error {
-	result, err := pokeapi.GetLocations(config.index)
+	result, err := pokeapi.GetLocations(config.index, &config.cache)
 	if err != nil {
 		return err
 	}
@@ -51,7 +53,7 @@ func commandMapb(config *config) error {
 	} else {
 		config.index -= 40
 	}
-	result, err := pokeapi.GetLocations(config.index)
+	result, err := pokeapi.GetLocations(config.index, &config.cache)
 	if err != nil {
 		return err
 	}

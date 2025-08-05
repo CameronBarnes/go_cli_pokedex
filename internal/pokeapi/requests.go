@@ -6,10 +6,14 @@ import (
 	"net/http"
 	"io"
 	"fmt"
+	"github.com/cameronbarnes/pokedexcli/internal/pokecache"
 )
 
-func make_get_request(baseURL, path string) (body []byte, error error) {
+func make_get_request(baseURL, path string, cache *pokecache.Cache) (body []byte, error error) {
 	fullURL := baseURL + path
+	if val, ok := cache.Get(fullURL); ok {
+		return val, nil
+	}
 	resp, err := http.Get(fullURL)
 	if err != nil {
 		return []byte{}, err
@@ -23,6 +27,7 @@ func make_get_request(baseURL, path string) (body []byte, error error) {
 	if err_2 != nil {
 		return []byte{}, err_2
 	}
+	cache.Add(fullURL, body)
 	return body, nil
 }
 
@@ -33,10 +38,10 @@ type pokeresponse[T any] interface {
 	GetResults() []T
 }
 
-func make_api_call[S any, T pokeresponse[S]](endpoint, query string) (*T, error) {
+func make_api_call[S any, T pokeresponse[S]](endpoint, query string, cache *pokecache.Cache) (*T, error) {
     baseURL := "https://pokeapi.co/api/v2/"
     path := endpoint + "/" + query
-    body, err := make_get_request(baseURL, path)
+    body, err := make_get_request(baseURL, path, cache)
     if err != nil {
         return nil, err
     }
