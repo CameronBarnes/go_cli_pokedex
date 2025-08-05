@@ -12,6 +12,16 @@ var commands = map[string]cliCommand{
 		description: "Exit the Pokedex",
 		callback:    commandExit,
 	},
+	"map": {
+		name: 		 "map",
+		description: "Get the next 20 locations in the map",
+		callback: 	 commandMap,
+	},
+	"mapb": {
+		name: 		 "mapb",
+		description: "Get the previous 20 locations in the map",
+		callback: 	 commandMapb,
+	},
 }
 
 func main() {
@@ -21,6 +31,8 @@ func main() {
 		description: "Displays a help message",
 		callback:    commandHelp,
 	}
+
+	config := &config{}
 
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
@@ -37,6 +49,8 @@ func main() {
 			fmt.Println("Unknown command")
 			continue
 		}
-		cmd.callback()
+		if err := cmd.callback(config); err != nil {
+			fmt.Println(err)
+		}
 	}
 }
