@@ -125,6 +125,28 @@ func commandCatch(config *config) error {
 	return nil
 }
 
+func commandInspect(config *config) error {
+	if config.arg == nil {
+		fmt.Println("Must provide a pokemon name")
+		return nil
+	}
+	val, ok := config.pokedex[*config.arg]
+	if !ok {
+		fmt.Println("You havent discoverd that pokemon yet")
+		return nil
+	}
+	fmt.Printf("Name: %s\nHeight: %v\nWeight: %v\nStats:\n", val.Name, val.Height, val.Weight)
+	for _, stat := range val.Stats {
+		fmt.Printf("  -%s: %v\n", stat.Name(), stat.Base_Stat)
+	}
+	fmt.Println("Types:")
+	for _, t := range val.Types {
+		fmt.Printf("  - %s\n", t.Name())
+	}
+	return nil
+	
+}
+
 func cleanInput(text string) []string {
 	return strings.Fields(strings.ToLower(text))
 }
