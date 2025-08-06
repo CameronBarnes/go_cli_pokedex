@@ -36,7 +36,25 @@ type pokeresponse[T any] interface {
 	GetResults() []T
 }
 
-func make_api_call[S any, T pokeresponse[S]](endpoint, query string, cache *pokecache.Cache) (*T, error) {
+func make_api_call_single[T any](endpoint, query string, cache *pokecache.Cache) (*T, error) {
+	baseURL := "https://pokeapi.co/api/v2/"
+    path := endpoint + "/" + query
+    body, err := make_get_request(baseURL, path, cache)
+    if err != nil {
+        return nil, err
+    }
+    if len(body) == 0 {
+        return nil, errors.New("API call returned no data")
+    }
+
+    var data_out T  // Create a value of type T, not a pointer
+    if err := json.Unmarshal(body, &data_out); err != nil {  // Pass address of the value
+        return nil, err
+    }
+    return &data_out, nil
+}
+
+func make_api_call_collection[S any, T pokeresponse[S]](endpoint, query string, cache *pokecache.Cache) (*T, error) {
     baseURL := "https://pokeapi.co/api/v2/"
     path := endpoint + "/" + query
     body, err := make_get_request(baseURL, path, cache)

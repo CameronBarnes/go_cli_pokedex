@@ -36,7 +36,7 @@ func (l *LocationResponse) GetResults() []Location {
 
 func GetLocations(index int, cache *pokecache.Cache) (*LocationResponse, error) {
 	query := fmt.Sprintf("?limit=20&offset=%v", index)
-	val, err := make_api_call[Location, *LocationResponse]("location-area", query, cache)
+	val, err := make_api_call_collection[Location, *LocationResponse]("location-area", query, cache)
 	if val == nil {
 		if err == nil {
 			return nil, errors.New("Response and error are both nil!")
@@ -70,7 +70,7 @@ func (l *LocationInfoResponse) GetResults() []PokeEncounter {
 }
 
 func GetLocationInfo(name string, cache *pokecache.Cache) (*LocationInfoResponse, error) {
-	val, err := make_api_call[PokeEncounter, *LocationInfoResponse]("location-area", name, cache)
+	val, err := make_api_call_collection[PokeEncounter, *LocationInfoResponse]("location-area", name, cache)
 	if val == nil {
 		if err == nil {
 			return nil, errors.New("Response and error are both nil!")

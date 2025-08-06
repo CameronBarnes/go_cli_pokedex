@@ -2,16 +2,19 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 	"os"
 	"strings"
+
 	"github.com/cameronbarnes/pokedexcli/internal/pokeapi"
 	"github.com/cameronbarnes/pokedexcli/internal/pokecache"
 )
 
 type config struct {
-	index int
-	cache pokecache.Cache
-	arg *string
+	index   int
+	cache   pokecache.Cache
+	arg     *string
+	pokedex map[string]pokeapi.Pokemon
 }
 
 type cliCommand struct {
@@ -81,6 +84,43 @@ func commandExplore(config *config) error {
 	fmt.Println("The following pokemon can be found at this location:")
 	for _, val := range result.Pokemon_encounters {
 		fmt.Println(val.Pokemon.Name)
+	}
+	return nil
+}
+
+func commandCatch(config *config) error {
+	if config.arg == nil {
+		fmt.Println("Must provide a pokemon name")
+		return nil
+	}
+	if _, ok := config.pokedex[*config.arg]; ok {
+		fmt.Println("You already have that pokemon")
+		return nil
+	}
+	fmt.Printf("Throwing a Pokeball at %s...\n", *config.arg)
+	result, err := pokeapi.GetPokemon(*config.arg, &config.cache)
+	if err != nil {
+		return err
+	}
+	maxBaseExp := float64(635)
+	halfMax := maxBaseExp / 2.0
+	var bonusDifficulty int
+	if result.Base_Experience < int(halfMax) {
+		mult := float64(result.Base_Experience) / halfMax
+		bonusDifficulty = int(20.0 * mult)
+	} else {
+		baseMinusHalf := float64(result.Base_Experience) - halfMax
+		mult := baseMinusHalf / halfMax
+		bonusDifficulty = int(20.0 + 40.0*mult)
+	}
+	difficulty := bonusDifficulty + 30
+	rngNum := rand.Intn(100)
+	success := rngNum > difficulty
+	if success {
+		fmt.Printf("%s was caught!\n", *config.arg)
+		config.pokedex[*config.arg] = *result
+	} else {
+		fmt.Printf("%s escaped !\n", *config.arg)
 	}
 	return nil
 }

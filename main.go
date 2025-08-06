@@ -6,6 +6,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/cameronbarnes/pokedexcli/internal/pokeapi"
 	"github.com/cameronbarnes/pokedexcli/internal/pokecache"
 )
 
@@ -16,19 +17,24 @@ var commands = map[string]cliCommand{
 		callback:    commandExit,
 	},
 	"map": {
-		name: 		 "map",
+		name:        "map",
 		description: "Get the next 20 locations in the map",
-		callback: 	 commandMap,
+		callback:    commandMap,
 	},
 	"mapb": {
-		name: 		 "mapb",
+		name:        "mapb",
 		description: "Get the previous 20 locations in the map",
-		callback: 	 commandMapb,
+		callback:    commandMapb,
 	},
 	"explore": {
-		name: "explore",
+		name:        "explore",
 		description: "Explore a location by name to see what pokemon can be found there",
-		callback: commandExplore,
+		callback:    commandExplore,
+	},
+	"catch": {
+		name:        "catch",
+		description: "Attempt to catch a pokemon by name",
+		callback:    commandCatch,
 	},
 }
 
@@ -41,7 +47,8 @@ func main() {
 	}
 
 	config := &config{}
-	config.cache = pokecache.NewCache(time.Second * 5)
+	config.cache = pokecache.NewCache(time.Minute * 2)
+	config.pokedex = map[string]pokeapi.Pokemon{}
 
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
