@@ -25,6 +25,11 @@ var commands = map[string]cliCommand{
 		description: "Get the previous 20 locations in the map",
 		callback: 	 commandMapb,
 	},
+	"explore": {
+		name: "explore",
+		description: "Explore a location by name to see what pokemon can be found there",
+		callback: commandExplore,
+	},
 }
 
 func main() {
@@ -52,6 +57,9 @@ func main() {
 		if !ok {
 			fmt.Println("Unknown command")
 			continue
+		}
+		if len(strs) > 1 {
+			config.arg = &strs[1]
 		}
 		if err := cmd.callback(config); err != nil {
 			fmt.Println(err)

@@ -45,3 +45,37 @@ func GetLocations(index int, cache *pokecache.Cache) (*LocationResponse, error) 
 	}
 	return *val, err
 }
+
+type PokemonName struct {
+	Name string
+	URL string
+}
+
+type PokeEncounter struct {
+	Pokemon PokemonName
+}
+
+type LocationInfoResponse struct {
+	Name string
+	ID int
+	Pokemon_encounters []PokeEncounter
+}
+
+func (l *LocationInfoResponse) GetCount() int {
+	return len(l.Pokemon_encounters)
+}
+
+func (l *LocationInfoResponse) GetResults() []PokeEncounter {
+	return l.Pokemon_encounters
+}
+
+func GetLocationInfo(name string, cache *pokecache.Cache) (*LocationInfoResponse, error) {
+	val, err := make_api_call[PokeEncounter, *LocationInfoResponse]("location-area", name, cache)
+	if val == nil {
+		if err == nil {
+			return nil, errors.New("Response and error are both nil!")
+		}
+		return nil, err
+	}
+	return *val, err
+}

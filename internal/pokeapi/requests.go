@@ -33,8 +33,6 @@ func make_get_request(baseURL, path string, cache *pokecache.Cache) (body []byte
 
 type pokeresponse[T any] interface {
 	GetCount() int
-	GetNext() *string
-	GetPrevious() *string
 	GetResults() []T
 }
 

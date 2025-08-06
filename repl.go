@@ -11,6 +11,7 @@ import (
 type config struct {
 	index int
 	cache pokecache.Cache
+	arg *string
 }
 
 type cliCommand struct {
@@ -60,6 +61,26 @@ func commandMapb(config *config) error {
 	config.index += 20
 	for _, value := range result.GetResults() {
 		fmt.Println(value.Name)
+	}
+	return nil
+}
+
+func commandExplore(config *config) error {
+	if config.arg == nil {
+		fmt.Println("Must provide a location name")
+		return nil
+	}
+	result, err := pokeapi.GetLocationInfo(*config.arg, &config.cache)
+	if err != nil {
+		return err
+	}
+	if result.GetCount() == 0 {
+		fmt.Println("No Pokemon at this location")
+		return nil
+	}
+	fmt.Println("The following pokemon can be found at this location:")
+	for _, val := range result.Pokemon_encounters {
+		fmt.Println(val.Pokemon.Name)
 	}
 	return nil
 }
