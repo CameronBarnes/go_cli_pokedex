@@ -37,9 +37,14 @@ var commands = map[string]cliCommand{
 		callback:    commandCatch,
 	},
 	"inspect": {
-		name: "inspect",
+		name:        "inspect",
 		description: "View the details of a pokemon you have caught",
-		callback: commandInspect,
+		callback:    commandInspect,
+	},
+	"pokedex": {
+		name:        "pokedex",
+		description: "List all caught pokemon",
+		callback:    commandPokedex,
 	},
 }
 

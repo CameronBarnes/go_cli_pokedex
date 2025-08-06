@@ -4,7 +4,7 @@ import "github.com/cameronbarnes/pokedexcli/internal/pokecache"
 
 type TypeVal struct {
 	Name string
-	URL string
+	URL  string
 }
 
 type TypeSlot struct {
@@ -17,13 +17,13 @@ func (t *TypeSlot) Name() string {
 
 type StatLabel struct {
 	Name string
-	URL string
+	URL  string
 }
 
 type Stat struct {
 	Base_Stat int
-	Effort int
-	Stat StatLabel
+	Effort    int
+	Stat      StatLabel
 }
 
 func (s *Stat) Name() string {
@@ -31,13 +31,13 @@ func (s *Stat) Name() string {
 }
 
 type Pokemon struct {
-	Name string
-	ID int
+	Name            string
+	ID              int
 	Base_Experience int
-	Height int
-	Weight int
-	Stats []Stat
-	Types []TypeSlot
+	Height          int
+	Weight          int
+	Stats           []Stat
+	Types           []TypeSlot
 }
 
 func GetPokemon(name string, cache *pokecache.Cache) (*Pokemon, error) {

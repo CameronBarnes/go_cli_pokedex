@@ -12,7 +12,7 @@ type Location struct {
 }
 
 type LocationResponse struct {
-	Count    int 
+	Count    int
 	Next     *string
 	Previous *string
 	Results  []Location
@@ -48,7 +48,7 @@ func GetLocations(index int, cache *pokecache.Cache) (*LocationResponse, error) 
 
 type PokemonName struct {
 	Name string
-	URL string
+	URL  string
 }
 
 type PokeEncounter struct {
@@ -56,8 +56,8 @@ type PokeEncounter struct {
 }
 
 type LocationInfoResponse struct {
-	Name string
-	ID int
+	Name               string
+	ID                 int
 	Pokemon_encounters []PokeEncounter
 }
 

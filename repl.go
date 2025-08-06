@@ -144,7 +144,18 @@ func commandInspect(config *config) error {
 		fmt.Printf("  - %s\n", t.Name())
 	}
 	return nil
-	
+
+}
+
+func commandPokedex(config *config) error {
+	fmt.Println("Your Pokedex:")
+	if len(config.pokedex) == 0 {
+		fmt.Println("You havent caught any pokemon yet")
+	}
+	for key, _ := range config.pokedex {
+		fmt.Println(" -", key)
+	}
+	return nil
 }
 
 func cleanInput(text string) []string {
